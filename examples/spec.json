@@ -5,7 +5,6 @@
   "slides": [
     {"photo": "pexels:1234567", "note": "5 things i wish i knew before my first marathon", "focus_y": 40},
     {"photo": "photo:my-race-morning", "note": "1. you will not sleep the night before. thats fine"},
-    {"photo": "screen:my-app-home", "note": "2. track every run, even the bad ones"},
-    {"template": "CTA page"}
+    {"photo": "screen:my-app-home", "note": "2. track every run, even the bad ones"}
   ]
 }

@@ -10,7 +10,7 @@ Photo refs:
   "pexels:<id>"      a Pexels photo you already saved from the Stock tab (library/pexels/<id>-*.jpg)
   "screen:<file>"    a file in library/screens/  (fit on a dark background, not cropped)
   "media:<file>"     a file in data/media/       (uploads)
-  {"template": "CTA page"}                       any saved template, by name
+  {"template": "<name>"}                         any template you saved in the editor
 """
 import glob, json, os, sys, urllib.parse, urllib.request, uuid
 from pathlib import Path
@@ -73,7 +73,7 @@ def main():
         if "template" in s:
             t = templates.get(s["template"].lower())
             if not t:
-                sys.exit(f"no template {s['template']!r} (open the Templates page once so the defaults are created)")
+                sys.exit(f"no template {s['template']!r} (save it from the editor's Templates button first)")
             sl = fresh(t)
             sl["note"] = s.get("note", "")
         else:

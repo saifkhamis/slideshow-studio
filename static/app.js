@@ -821,23 +821,9 @@ function allText() {
 }
 
 /* ---------- templates ---------- */
-// A starter end card. Select the grey box and press Replace to drop in your own screenshot.
-// Content sits in x 140-940, y 200-1400 so it clears TikTok's caption bar and side buttons.
-const CTA_PAGE = () => ({
-  id: uid("sld"), note: "",
-  background: { type: "gradient", angle: 180, stops: [{ c: "#1B5E3B", p: 0 }, { c: "#0F4D47", p: 0.45 }, { c: "#0E0E12", p: 1 }] },
-  layers: [
-    textLayer({ name: "headline", text: "Start your [[journey]] today.", x: 140, y: 200, w: 800, h: 180, size: 88, weight: 800, lineHeight: 1.05 }),
-    imageLayer("", "screenshot (press Replace)", { x: 140, y: 405, w: 800, h: 678, radius: 40, focus_y: 0 }),
-    textLayer({ name: "paragraph", text: "One or two sentences about what your app or product does and who it is for.", x: 140, y: 1110, w: 800, h: 190, size: 34, weight: 500, color: "#E4E4E7", lineHeight: 1.35 }),
-    shapeLayer({ name: "pill", x: 140, y: 1310, w: 800, h: 92, radius: 46, fill: "#22C55E" }),
-    textLayer({ name: "cta", text: "Download on the App Store", x: 140, y: 1310, w: 800, h: 92, size: 38, weight: 700, lineHeight: 1 }),
-  ],
-});
 async function getTemplates() {
   if (!S.templates) {
     S.templates = await api.get("/api/templates");
-    if (!S.templates.length) { S.templates = [{ id: uid("tpl"), name: "CTA page", slide: CTA_PAGE() }]; await api.put("/api/templates", S.templates); }
   }
   return S.templates;
 }
@@ -846,7 +832,7 @@ async function templateMenu() {
   const tpls = await getTemplates();
   modal({
     title: "Slide templates",
-    body: `<div class="grid" id="tpl-grid" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))"></div>`,
+    body: `${tpls.length ? "" : `<p class="hint" style="margin:0 0 12px">No templates yet. Design a slide, then save it here to reuse it.</p>`}<div class="grid" id="tpl-grid" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))"></div>`,
     ok: "Save current slide as template", cancel: "Close",
     onOpen: (root) => {
       const g = $("#tpl-grid", root);
@@ -865,7 +851,7 @@ async function templateMenu() {
 }
 async function templatesPage() {
   const tpls = await getTemplates();
-  $("#main").innerHTML = `<div class="page"><h1>Templates</h1><p class="sub">Reusable slides. Insert them from the editor's Templates button; save new ones from there too.</p><div class="grid" id="tg"></div></div>`;
+  $("#main").innerHTML = `<div class="page"><h1>Templates</h1><p class="sub">Reusable slides. Insert them from the editor's Templates button; save new ones from there too.</p>${tpls.length ? "" : `<div class="empty">No templates yet. In the editor, design a slide, press Templates, then "Save current slide as template".</div>`}<div class="grid" id="tg"></div></div>`;
   tpls.forEach((t, i) => {
     const el = document.createElement("div"); el.className = "card";
     el.innerHTML = `<div class="thumb"><canvas></canvas><div class="acts"><button data-a="del" title="Delete">${ic("trash")}</button></div></div><div class="meta"><b>${esc(t.name)}</b></div>`;

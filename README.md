@@ -9,7 +9,7 @@ It runs on your computer. There is no account and no cloud, and your photos neve
 - Search Pexels in the app. Photos you pick are saved to your library so you can reuse them
 - Text, shape and image layers, plus gradients and an accent colour (wrap words in `[[double brackets]]`)
 - Toggle TikTok safe zones, so text stays clear of the caption bar and side buttons
-- Reusable slide templates (a starter "CTA page" end card is included)
+- Save any slide as a template, such as your own end card, and reuse it
 - A "used in" tag on every photo, so you don't post the same picture twice
 - Notes for each slide's on-screen text, the caption and hashtags, all copyable in one block
 - Export as a .zip, as single .jpgs, or to a folder you can AirDrop to your phone
