@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slideshow Studio</title>
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<div id="app">
+  <aside id="nav">
+    <div class="brand"><span class="mark"></span>studio</div>
+    <a href="#/" data-nav="home"><i data-i="home"></i>Home</a>
+    <a href="#/edit" data-nav="edit"><i data-i="layers"></i>Editor</a>
+    <a href="#/media" data-nav="media"><i data-i="image"></i>Media</a>
+    <a href="#/templates" data-nav="templates"><i data-i="copy"></i>Templates</a>
+    <div class="grow"></div>
+    <a href="#/settings" data-nav="settings"><i data-i="gear"></i>Settings</a>
+    <div class="ws"><span class="avatar">S</span><div><b>Slideshow Studio</b><small>runs on your computer</small></div></div>
+  </aside>
+  <main id="main"></main>
+</div>
+<div id="modal-root"></div>
+<div id="toast"></div>
+<input type="file" id="file-input" accept="image/*,.heic,.heif" multiple hidden>
+<script src="/static/app.js"></script>
+</body>
+</html>

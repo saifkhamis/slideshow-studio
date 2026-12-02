@@ -1,0 +1,9 @@
+data/
+library/photos/*
+library/pexels/*
+library/screens/*
+!library/*/.gitkeep
+.env
+__pycache__/
+.DS_Store
+.venv/
