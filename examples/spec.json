@@ -1,10 +1,12 @@
 {
-  "title": "5 things I wish I knew before my first marathon",
+  "title": "5 things i wish i knew before my first marathon",
   "caption": "which one surprised you most?",
   "hashtags": "#running #marathon #runningtips",
   "slides": [
-    {"photo": "pexels:1234567", "note": "5 things i wish i knew before my first marathon", "focus_y": 40},
-    {"photo": "photo:my-race-morning", "note": "1. you will not sleep the night before. thats fine"},
-    {"photo": "screen:my-app-home", "note": "2. track every run, even the bad ones"}
+    {"photo": "pexels:2526878", "text": "5 things i wish i knew before my first [[marathon]]", "text_y": 30, "focus_y": 40},
+    {"photo": "pexels:3764011", "text": "1. you wont sleep the night before. thats fine", "text_style": "box"},
+    {"photo": "photo:my-race-morning", "text": "2. eat the boring breakfast you practised"},
+    {"photo": "screen:my-app-home", "note": "3. track every run, even the bad ones"},
+    {"background": ["#1B5E3B", "#0E0E12"], "text": "follow for part 2", "text_style": "plain", "text_y": 45}
   ]
 }

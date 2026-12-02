@@ -157,8 +157,20 @@ def make_thumb(root, rel):
     return out
 
 
-def pexels_search(q, page):
+def pexels_key():
+    """Settings page key, then PEXELS_API_KEY from the environment or a .env file next to server.py."""
     key = load_json(CONFIG, {}).get("pexels_key") or os.environ.get("PEXELS_API_KEY")
+    env = HERE / ".env"
+    if not key and env.exists():
+        for line in env.read_text().splitlines():
+            k, _, v = line.partition("=")
+            if k.strip() == "PEXELS_API_KEY":
+                key = v.strip().strip("'\"")
+    return key
+
+
+def pexels_search(q, page):
+    key = pexels_key()
     if not key:
         return {"error": "no_key"}
     url = "https://api.pexels.com/v1/search?" + urllib.parse.urlencode(
@@ -371,7 +383,7 @@ class H(BaseHTTPRequestHandler):
             if path == "/api/config":
                 cfg = load_json(CONFIG, {})
                 if method == "GET":
-                    return self.send(200, {"has_pexels_key": bool(cfg.get("pexels_key") or os.environ.get("PEXELS_API_KEY"))})
+                    return self.send(200, {"has_pexels_key": bool(pexels_key())})
                 if method == "PUT":
                     cfg.update({k: v for k, v in self.jbody().items() if k in ("pexels_key",)})
                     save_json(CONFIG, cfg)

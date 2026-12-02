@@ -38,22 +38,31 @@ Then open http://localhost:5177. Change the port with `STUDIO_PORT=5180 python3 
 
 You can also drag photos from your desktop straight into the editor.
 
-**Stock photos:** get an API key at [pexels.com/api](https://www.pexels.com/api/). Paste it in Settings, or set `PEXELS_API_KEY`. Follow the [Pexels license](https://www.pexels.com/license/): it's free to use, and crediting the photographer is appreciated.
+**Stock photos:** get an API key at [pexels.com/api](https://www.pexels.com/api/). Paste it in Settings, run `python3 studio.py set-key <KEY>`, or put `PEXELS_API_KEY=...` in a `.env` file. Follow the [Pexels license](https://www.pexels.com/license/): it's free to use, and crediting the photographer is appreciated.
 
-## Make slideshows with an AI agent
-Each slideshow is a JSON file in `data/slideshows/`, and `new_show.py` builds one from a short spec. That means Claude Code, Codex or any other agent can draft slideshows for you to finish by hand:
+## Let your coding agent make the slideshows
+Give this repo to Claude Code, Codex, Cursor or any coding agent, and ask for what you want:
+
+> Clone https://github.com/saifkhamis/slideshow-studio, set it up, and make me 3 TikTok slideshows about my first marathon. Use my photos in ~/Pictures/marathon.
+
+The agent reads [AGENTS.md](AGENTS.md), starts the editor, finds photos (yours or Pexels), builds the slideshows, checks a preview, and gives you a link for each one. Open the link, tweak anything, and export.
+
+It all goes through `studio.py`, which you can use yourself too:
 
 ```bash
-python3 new_show.py examples/spec.json   # prints the editor link
+python3 studio.py start                    # start the editor in the background
+python3 studio.py stock "rainy city"       # search Pexels
+python3 studio.py new examples/spec.json   # build a slideshow from a spec, prints the link
+python3 studio.py preview <id>             # all slides in one image
+python3 studio.py help                     # every command
 ```
-
-See `examples/spec.json` and the top of `new_show.py` for the format.
 
 ## Where things live
 ```
 server.py          the whole backend (Python standard library + Pillow)
 static/            the editor (plain HTML/CSS/JS, one canvas renderer for the stage, thumbnails and export)
-new_show.py        create a slideshow from a JSON spec
+studio.py          command line for you and your coding agent
+AGENTS.md          how an agent should use it (CLAUDE.md points there)
 library/           your photo library (gitignored)
 data/              slideshows, templates, uploads, exports, settings (gitignored)
 ```
